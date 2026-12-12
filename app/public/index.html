@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopGuard Store — QA E-Commerce SUT</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo">🛡️ ShopGuard</span>
+      <span id="bug-badge" class="bug-badge hidden" data-testid="bug-mode-badge">BUG MODE ON</span>
+    </div>
+    <nav class="nav-actions">
+      <span id="user-greeting" class="user-greeting hidden" data-testid="user-greeting"></span>
+      <button id="cart-toggle-btn" class="btn btn-secondary hidden" data-testid="cart-toggle-btn">
+        Cart (<span id="cart-count" data-testid="cart-count">0</span>)
+      </button>
+      <button id="logout-btn" class="btn btn-outline hidden" data-testid="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <section id="login-section" class="card auth-card" data-testid="login-section">
+      <h1>Sign In to ShopGuard</h1>
+      <p class="subtitle">Demo E-Commerce System Under Test (Mumbai QA Portfolio)</p>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="standard@shopguard.in" data-testid="login-email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Pass@123" data-testid="login-password" required />
+        </div>
+        <p id="login-error" class="error-msg hidden" data-testid="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary full-width" data-testid="login-submit">Sign In</button>
+      </form>
+      <div class="demo-creds">
+        <small>Standard: <code>standard@shopguard.in</code> / <code>Pass@123</code></small><br />
+        <small>Locked: <code>locked@shopguard.in</code> / <code>Pass@123</code></small>
+      </div>
+    </section>
+
+    <!-- Storefront View -->
+    <section id="store-section" class="hidden" data-testid="store-section">
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Search electronics, audio..." data-testid="search-input" />
+        <select id="category-filter" data-testid="category-filter">
+          <option value="ALL">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Audio">Audio</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+        <select id="sort-select" data-testid="sort-select">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <p id="catalog-error" class="error-msg hidden" data-testid="catalog-error" role="alert"></p>
+      <div id="product-grid" class="product-grid" data-testid="product-grid"></div>
+    </section>
+
+    <!-- Cart & Checkout Drawer/Section -->
+    <section id="cart-section" class="card hidden" data-testid="cart-section">
+      <div class="section-header">
+        <h2>Your Shopping Cart</h2>
+        <button id="back-to-shop-btn" class="btn btn-outline" data-testid="back-to-shop-btn">← Continue Shopping</button>
+      </div>
+
+      <div id="cart-items" data-testid="cart-items"></div>
+
+      <div id="cart-summary" class="cart-summary hidden" data-testid="cart-summary">
+        <div class="promo-row">
+          <input id="promo-input" type="text" placeholder="Promo code (SAVE10, FLAT200)" data-testid="promo-input" />
+          <button id="apply-promo-btn" class="btn btn-secondary" data-testid="apply-promo-btn">Apply</button>
+        </div>
+        <p id="promo-msg" class="info-msg hidden" data-testid="promo-msg"></p>
+
+        <div class="totals">
+          <div>Subtotal: <strong id="subtotal-val" data-testid="subtotal-val">₹0</strong></div>
+          <div>Discount: <strong id="discount-val" data-testid="discount-val">₹0</strong></div>
+          <div class="grand-total">Total: <strong id="total-val" data-testid="total-val">₹0</strong></div>
+        </div>
+
+        <hr />
+        <h3>Checkout Details</h3>
+        <form id="checkout-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cust-name">Full Name</label>
+              <input id="cust-name" type="text" data-testid="checkout-name" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-email">Email</label>
+              <input id="cust-email" type="email" data-testid="checkout-email" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-phone">Mobile (10 digits)</label>
+              <input id="cust-phone" type="tel" placeholder="9876543210" data-testid="checkout-phone" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-pincode">Mumbai Pin Code (6 digits)</label>
+              <input id="cust-pincode" type="text" placeholder="400001" data-testid="checkout-pincode" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="payment-method">Payment Method</label>
+            <select id="payment-method" data-testid="payment-method">
+              <option value="UPI">UPI</option>
+              <option value="CARD">Credit / Debit Card</option>
+              <option value="COD">Cash on Delivery</option>
+            </select>
+          </div>
+          <p id="checkout-error" class="error-msg hidden" data-testid="checkout-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary full-width" data-testid="place-order-btn">Place Order</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Order Confirmation -->
+    <section id="order-section" class="card hidden" data-testid="order-section">
+      <h2>🎉 Order Confirmed!</h2>
+      <p>Thank you for shopping with ShopGuard.</p>
+      <p>Order ID: <strong id="order-id" data-testid="order-id"></strong></p>
+      <p>Amount Paid: <strong id="order-total" data-testid="order-total"></strong></p>
+      <button id="new-order-btn" class="btn btn-primary" data-testid="new-order-btn">Shop Again</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

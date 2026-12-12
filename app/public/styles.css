@@ -1,0 +1,122 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden { display: none !important; }
+
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-weight: 700; font-size: 1.2rem; }
+.bug-badge {
+  background: #fef2f2;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.user-greeting { font-size: 0.9rem; color: var(--muted); }
+
+.container { max-width: 1040px; margin: 28px auto; padding: 0 16px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card { max-width: 420px; margin: 48px auto; }
+.subtitle { color: var(--muted); margin-top: -8px; margin-bottom: 20px; font-size: 0.9rem; }
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.form-group input, .form-group select, .toolbar input, .toolbar select, .promo-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.full-width { width: 100%; }
+
+.error-msg { color: var(--danger); font-size: 0.88rem; margin: 8px 0; }
+.info-msg { color: var(--success); font-size: 0.88rem; margin: 8px 0; }
+.demo-creds { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); }
+
+.toolbar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+@media (max-width: 640px) { .toolbar { grid-template-columns: 1fr; } }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.product-cat { font-size: 0.75rem; color: var(--primary); font-weight: 600; text-transform: uppercase; }
+.product-title { font-size: 1rem; font-weight: 600; margin: 6px 0; }
+.product-price { font-size: 1.1rem; font-weight: 700; margin: 8px 0; }
+.product-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.qty-controls { display: flex; align-items: center; gap: 8px; }
+.promo-row { display: flex; gap: 10px; margin-top: 16px; }
+.totals { margin: 16px 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.grand-total { font-size: 1.2rem; }
